@@ -52,8 +52,13 @@ def compute_stability_score(session: Dict) -> Dict[str, float]:
 
 
 if __name__ == "__main__":
-    import json, re
-    print("\n=== Session Stability Score ===\n")
+    import json, re, logging
+
+    # Configure logging
+    logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
+    logger = logging.getLogger(__name__)
+
+    logger.info("=== Session Stability Score ===")
     queries = []
     i = 1
     while True:
@@ -68,7 +73,7 @@ if __name__ == "__main__":
     session = {"recent_queries": queries, "session_duration_seconds": duration_int}
     result  = compute_stability_score(session)
 
-    print("\n--- Overlap Breakdown ---")
+    logger.info("--- Overlap Breakdown ---")
     token_sets = [_tokens(q) for q in queries]
     score = BASE_SCORE
     for idx, (a, b) in enumerate(zip(token_sets, token_sets[1:])):
@@ -78,18 +83,18 @@ if __name__ == "__main__":
         boost   = OVERLAP_BOOST if ratio >= OVERLAP_THRESHOLD else 0
         penalty = -SWITCH_PENALTY if switch else 0
         score  += boost + penalty
-        print(f"  Q{idx+1} → Q{idx+2}: overlap={ratio:.0%}  shared={shared or '{}'}"
-              f"  {'✅ +0.1' if boost else '❌ no boost'}  {'⚠️ -0.2 topic switch' if switch else ''}")
+        logger.info(f"  Q{idx+1} → Q{idx+2}: overlap={ratio:.0%}  shared={shared or '{}'}"
+                    f"  {'✅ +0.1' if boost else '❌ no boost'}  {'⚠️ -0.2 topic switch' if switch else ''}")
 
-    print(f"\n  Base score  : {BASE_SCORE}")
-    print(f"  After pairs : {round(score, 2)}")
+    logger.info(f"  Base score  : {BASE_SCORE}")
+    logger.info(f"  After pairs : {round(score, 2)}")
 
     rep_bonus = REPEAT_BOOST if any(
         c >= 3 for c in Counter(q.lower().strip() for q in queries).values()
     ) else 0
     if rep_bonus:
         score += rep_bonus
-        print(f"  Repeat bonus: +{rep_bonus}")
+        logger.info(f"  Repeat bonus: +{rep_bonus}")
 
-    print(f"\nInput:\n{json.dumps(session, indent=2)}")
-    print(f"\nOutput:\n{json.dumps(result, indent=2)}")
+    logger.info(f"Input:\n{json.dumps(session, indent=2)}")
+    logger.info(f"Output:\n{json.dumps(result, indent=2)}")

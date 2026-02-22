@@ -187,7 +187,8 @@ result = compute_boost_map({
     "active_product": "insurance",
     "recent_queries": ["term insurance", "life insurance policy"]
 })
-print(result)
+import logging
+logging.info(result)
 ```
 
 ---
@@ -210,6 +211,7 @@ print(result)
 |------|---------|
 | Python 3.7+ | Core language |
 | `collections.Counter` | Efficient product mention counting |
+| `logging` | Industrial standard output |
 | `pytest` | Unit testing framework |
 | No external dependencies | Zero pip installs needed |
 

@@ -185,7 +185,8 @@ result = compute_stability_score({
         "increase card limit to 50000"
     ]
 })
-print(result)
+import logging
+logging.info(result)
 # {"session_stability_score": 0.7}
 ```
 
@@ -217,6 +218,7 @@ These are honest gaps in the current implementation. The engine is rule-based an
 | Python 3.7+ | Core language |
 | `collections.Counter` | Counting repeated queries efficiently |
 | `typing` | Type hints for readability |
+| `logging` | Industrial standard output |
 | `pytest` | Unit testing framework |
 | No external dependencies | Zero pip installs needed |
 

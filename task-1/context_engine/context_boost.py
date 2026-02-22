@@ -41,13 +41,18 @@ def compute_boost_map(context):
 
 if __name__ == "__main__":
     import json
+    import logging
 
-    print("=== Context Boost Engine ===\n")
+    # Configure logging
+    logging.basicConfig(level=logging.INFO, format='%(levelname)s: %(message)s')
+    logger = logging.getLogger(__name__)
+
+    logger.info("=== Context Boost Engine ===")
 
     active_product  = input("Enter active product (card / loan / insurance): ").strip()
     account_status  = input("Enter account status (active / inactive): ").strip()
 
-    print("Enter recent queries one by one. Press Enter on an empty line when done:")
+    logger.info("Enter recent queries one by one. Press Enter on an empty line when done:")
     queries = []
     while True:
         q = input(f"  Query {len(queries)+1}: ").strip()
@@ -61,7 +66,7 @@ if __name__ == "__main__":
         "recent_queries": queries
     }
 
-    print("\nInput Context:")
-    print(json.dumps(ctx, indent=2))
-    print("\nOutput:")
-    print(json.dumps(compute_boost_map(ctx), indent=2))
+    logger.info("Input Context:")
+    logger.info(json.dumps(ctx, indent=2))
+    logger.info("Output:")
+    logger.info(json.dumps(compute_boost_map(ctx), indent=2))
